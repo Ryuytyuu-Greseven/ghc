@@ -25,7 +25,8 @@ const LINK_GROUPS: FooterGroup[] = [
     links: [
       { label: 'Why Medsyn AI', href: '#problem' },
       { label: 'Platform', href: '#features' },
-      { label: 'Security', href: '#security' },
+      { label: 'Impact', href: '#impact' },
+      { label: 'Voice-First', href: '#voice-first' },
       { label: 'AI Assistant', href: '#ai' },
     ],
   },

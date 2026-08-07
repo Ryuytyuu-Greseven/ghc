@@ -3,7 +3,8 @@ import Header from './components/Header'
 import Hero from './components/Hero'
 import ProblemSolution from './components/ProblemSolution'
 import ModuleExplorer from './components/ModuleExplorer'
-import SecurityRBAC from './components/SecurityRBAC'
+import NetworkImpact from './components/NetworkImpact'
+import VoiceFirstOps from './components/VoiceFirstOps'
 import AICapabilities from './components/AICapabilities'
 import Awards from './components/Awards'
 import Team from './components/Team'
@@ -21,7 +22,8 @@ function App() {
         <Hero />
         <ProblemSolution />
         <ModuleExplorer />
-        <SecurityRBAC />
+        <NetworkImpact />
+        <VoiceFirstOps />
         <AICapabilities />
         <Awards />
         <Team />

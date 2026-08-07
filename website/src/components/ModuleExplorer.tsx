@@ -20,7 +20,7 @@ export default function ModuleExplorer() {
             Twelve modules. One operational record of truth.
           </p>
           <p className="mt-4 text-base text-slate-600 dark:text-slate-400">
-            Built on NestJS and React, backed by MongoDB — modular enough to roll out one
+            Designed with modern, resilient architecture — modular enough to roll out one
             facility at a time, or the whole district at once. Pick a module to see how it
             actually works.
           </p>

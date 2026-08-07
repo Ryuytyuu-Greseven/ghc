@@ -44,15 +44,15 @@ const MAX_HISTORY = 6
 const CAPABILITIES = [
   {
     icon: Workflow,
-    title: 'Multi-agent supervisor',
+    title: 'Intelligent request routing',
     description:
-      'A LangGraph supervisor classifies intent and routes to Hospital, Patient, Staff, or Inventory sub-agents.',
+      'Smart intent recognition seamlessly directs requests to specialized facility, patient, staff, or inventory workflows.',
   },
   {
     icon: ShieldCheck,
     title: 'Role & permission aware',
     description:
-      "Decodes the caller's JWT so a doctor's query is auto-scoped to their own hospital — never another branch.",
+      "Automatically verifies user credentials so a doctor's query is auto-scoped to their own hospital — never another branch.",
   },
   {
     icon: Stethoscope,
@@ -74,9 +74,9 @@ const CAPABILITIES = [
   },
   {
     icon: Mic,
-    title: 'Voice, chat & 7 languages',
+    title: 'Voice, chat & 7+ languages',
     description:
-      'English, Hindi, Telugu, Bengali, Kannada, Tamil, and Gujarati — by text or speech.',
+      'English, Hindi, Telugu, Bengali, Kannada, Tamil, Gujarati — and more coming soon.',
   },
 ]
 
@@ -169,15 +169,15 @@ export default function AICapabilities() {
         <div className="grid items-center gap-14 lg:grid-cols-2">
           <Reveal direction="left">
             <span className="inline-flex items-center gap-2 rounded-full border border-primary-200 bg-primary-50 px-4 py-1.5 text-xs font-semibold uppercase tracking-wide text-primary-700 dark:border-primary-800 dark:bg-primary-900/40 dark:text-primary-300">
-              Powered by Google Vertex AI
+              Powered by Google AI
             </span>
             <h2 className="mt-5 text-3xl font-bold tracking-tight text-slate-900 dark:text-white sm:text-4xl">
-              An AI agent that actually runs operations — not just a chatbot.
+              An AI assistant that actually runs operations — not just a chatbot.
             </h2>
             <p className="mt-4 text-base leading-relaxed text-slate-600 dark:text-slate-300">
-              Medsyn AI's conversational agent is built with LangGraph and Google Vertex AI
-              (Gemini 3.5 Flash), routing requests through purpose-built nodes that can check
-              stock, raise requisitions, and flag prescription safety issues autonomously.
+              Medsyn AI's conversational assistant understands complex hospital operations in
+              real time — checking stock levels, drafting supply requests, and flagging
+              prescription safety concerns automatically.
             </p>
 
             <dl className="mt-10 grid gap-6 sm:grid-cols-2">
