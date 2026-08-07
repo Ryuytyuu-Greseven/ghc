@@ -175,7 +175,7 @@ export default function AICapabilities() {
               An AI agent that actually runs operations — not just a chatbot.
             </h2>
             <p className="mt-4 text-base leading-relaxed text-slate-600 dark:text-slate-300">
-              GHC's conversational agent is built with LangGraph and Google Vertex AI
+              Medsyn AI's conversational agent is built with LangGraph and Google Vertex AI
               (Gemini 3.5 Flash), routing requests through purpose-built nodes that can check
               stock, raise requisitions, and flag prescription safety issues autonomously.
             </p>
@@ -222,7 +222,7 @@ export default function AICapabilities() {
                   <Bot size={20} />
                 </span>
                 <span className="shrink-0 text-base font-semibold text-slate-800 dark:text-slate-200">
-                  GHC Assistant
+                  Medsyn AI Assistant
                 </span>
 
                 <div className="ml-1 flex gap-0.5 rounded-full bg-slate-200/70 p-0.5 dark:bg-slate-900/60">
@@ -260,7 +260,7 @@ export default function AICapabilities() {
 
               <div ref={threadRef} className="flex h-80 flex-col space-y-3 overflow-y-auto pt-4">
                 <div className="max-w-[85%] rounded-2xl rounded-tl-sm bg-slate-200/70 px-4 py-2.5 text-sm text-slate-800 dark:bg-slate-700/70 dark:text-slate-100">
-                  👋 Hi, I'm the GHC Assistant. Ask me about beds, inventory, staff, or
+                  👋 Hi, I'm the Medsyn AI Assistant. Ask me about beds, inventory, staff, or
                   patients — by text or voice.
                 </div>
 

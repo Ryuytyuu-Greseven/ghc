@@ -70,7 +70,7 @@ export const MODULES: Module[] = [
       'Automatic decrement and release on admit and discharge',
       'Full allocation history for audits and capacity planning',
     ],
-    flow: 'When a doctor marks "Bed Required" during admission, GHC allocates a bed, updates the facility\'s live count, and logs the event to the bed allocation history.',
+    flow: 'When a doctor marks "Bed Required" during admission, Medsyn AI allocates a bed, updates the facility\'s live count, and logs the event to the bed allocation history.',
   },
   {
     id: 'patients',
@@ -109,7 +109,7 @@ export const MODULES: Module[] = [
       'Requisition workflow with approval and dispatch tracking',
       'Full transaction audit trail for every transfer',
     ],
-    flow: 'A branch running low submits a transfer request; GHC notifies the central manager by email, and once approved, stock is deducted centrally and dispatched — every step logged.',
+    flow: 'A branch running low submits a transfer request; Medsyn AI notifies the central manager by email, and once approved, stock is deducted centrally and dispatched — every step logged.',
   },
   {
     id: 'ai-analytics',

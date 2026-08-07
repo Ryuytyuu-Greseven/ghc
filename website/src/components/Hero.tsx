@@ -1,4 +1,4 @@
-import { ArrowRight, PlayCircle, Trophy } from 'lucide-react'
+import { ArrowRight, Trophy } from 'lucide-react'
 
 const STATS = [
   { value: '8', label: 'Role-aware access levels' },
@@ -7,11 +7,7 @@ const STATS = [
   { value: '24/7', label: 'Real-time bed & inventory sync' },
 ]
 
-interface HeroProps {
-  onWatchDemo: () => void
-}
-
-export default function Hero({ onWatchDemo }: HeroProps) {
+export default function Hero() {
   return (
     <section id="top" className="relative overflow-hidden bg-white dark:bg-slate-900">
       <div
@@ -61,23 +57,15 @@ export default function Hero({ onWatchDemo }: HeroProps) {
         </h1>
 
         <p className="mx-auto mt-6 max-w-2xl animate-fade-up text-lg leading-relaxed text-slate-600 [animation-delay:200ms] [animation-fill-mode:both] dark:text-slate-300">
-          GHC unifies patient admissions, bed allocations, staff attendance, and medicine
+          Medsyn AI unifies patient admissions, bed allocations, staff attendance, and medicine
           supply chains across Primary Health Centres, Community Health Centres, and District
           Hospitals — with an AI agent doing the busywork.
         </p>
 
-        <div className="mt-10 flex animate-fade-up flex-col items-center justify-center gap-4 [animation-delay:300ms] [animation-fill-mode:both] sm:flex-row">
-          <button
-            type="button"
-            onClick={onWatchDemo}
-            className="group inline-flex items-center gap-2 rounded-full bg-primary-600 px-7 py-3.5 text-base font-semibold text-white shadow-lg shadow-primary-600/25 transition-all duration-300 hover:-translate-y-0.5 hover:bg-primary-700 hover:shadow-xl hover:shadow-primary-600/30"
-          >
-            <PlayCircle size={20} className="transition-transform duration-300 group-hover:scale-110" />
-            Watch Demo
-          </button>
+        <div className="mt-10 flex animate-fade-up items-center justify-center [animation-delay:300ms] [animation-fill-mode:both]">
           <a
             href="#features"
-            className="group inline-flex items-center gap-2 rounded-full border border-slate-300 px-7 py-3.5 text-base font-semibold text-slate-700 transition-all duration-300 hover:-translate-y-0.5 hover:border-primary-400 hover:text-primary-700 dark:border-slate-700 dark:text-slate-200 dark:hover:border-primary-500 dark:hover:text-primary-400"
+            className="group inline-flex items-center gap-2 rounded-full bg-primary-600 px-7 py-3.5 text-base font-semibold text-white shadow-lg shadow-primary-600/25 transition-all duration-300 hover:-translate-y-0.5 hover:bg-primary-700 hover:shadow-xl hover:shadow-primary-600/30"
           >
             Explore the Platform
             <ArrowRight size={18} className="transition-transform duration-300 group-hover:translate-x-1" />

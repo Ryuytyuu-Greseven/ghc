@@ -35,7 +35,7 @@ export default function SecurityRBAC() {
             8 roles. Zero ambiguity about who can do what.
           </p>
           <p className="mt-4 text-base text-slate-600 dark:text-slate-400">
-            GHC ships with a role permission matrix out of the box — not a configuration
+            Medsyn AI ships with a role permission matrix out of the box — not a configuration
             exercise your team has to design from scratch.
           </p>
         </Reveal>

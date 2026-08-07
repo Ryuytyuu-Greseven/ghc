@@ -23,7 +23,7 @@ const LINK_GROUPS: FooterGroup[] = [
   {
     title: 'Product',
     links: [
-      { label: 'Why GHC', href: '#problem' },
+      { label: 'Why Medsyn AI', href: '#problem' },
       { label: 'Platform', href: '#features' },
       { label: 'Security', href: '#security' },
       { label: 'AI Assistant', href: '#ai' },
@@ -57,9 +57,9 @@ export default function Footer() {
         <div className="grid grid-cols-2 gap-10 sm:grid-cols-3 lg:grid-cols-5">
           <div className="col-span-2 sm:col-span-3 lg:col-span-2">
             <div className="flex items-center gap-2">
-              <img src="/logo.png" alt="GHC" className="h-8 w-8 rounded-lg object-cover" />
+              <img src="/medsyn-logo.png" alt="Medsyn AI" className="h-8 w-8 rounded-lg object-cover" />
               <span className="text-sm font-semibold text-slate-900 dark:text-white">
-                Government Health Connect
+                Medsyn AI
               </span>
             </div>
             <p className="mt-3 max-w-xs text-sm leading-relaxed text-slate-500 dark:text-slate-400">
@@ -106,7 +106,7 @@ export default function Footer() {
 
         <div className="mt-14 border-t border-slate-200 pt-6 dark:border-slate-800">
           <p className="text-center text-xs text-slate-400 dark:text-slate-500">
-            © {new Date().getFullYear()} Government Health Connect. Built for modernizing public
+            © {new Date().getFullYear()} Medsyn AI. Built for modernizing public
             healthcare administration.
           </p>
         </div>

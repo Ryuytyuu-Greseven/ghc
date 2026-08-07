@@ -34,7 +34,7 @@ export default function ProblemSolution() {
       <div className="mx-auto max-w-7xl px-6 lg:px-8">
         <Reveal className="mx-auto max-w-2xl text-center">
           <h2 className="text-sm font-semibold uppercase tracking-wide text-primary-600 dark:text-primary-400">
-            Why GHC
+            Why Medsyn AI
           </h2>
           <p className="mt-2 text-3xl font-bold tracking-tight text-slate-900 dark:text-white sm:text-4xl">
             Public healthcare&rsquo;s oldest problems, solved with software that runs itself.
@@ -59,7 +59,7 @@ export default function ProblemSolution() {
                 />
                 <div className="flex-1">
                   <span className="text-xs font-semibold uppercase tracking-wide text-primary-600 dark:text-primary-400">
-                    How GHC solves it
+                    How Medsyn AI solves it
                   </span>
                   <p className="mt-1 text-sm leading-relaxed text-slate-800 dark:text-slate-200">
                     {row.solution}

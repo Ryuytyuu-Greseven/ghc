@@ -160,7 +160,7 @@ export default function DemoRequestModal({ open, onClose }: DemoRequestModalProp
               Request a Demo
             </h3>
             <p className="mt-1.5 text-sm leading-relaxed text-slate-600 dark:text-slate-400">
-              Tell us a bit about your organization and we'll set up a walkthrough of GHC
+              Tell us a bit about your organization and we'll set up a walkthrough of Medsyn AI
               tailored to your network.
             </p>
 

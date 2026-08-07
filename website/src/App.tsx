@@ -10,31 +10,25 @@ import Team from './components/Team'
 import DemoCTA from './components/DemoCTA'
 import Footer from './components/Footer'
 import DemoRequestModal from './components/DemoRequestModal'
-import VideoModal from './components/VideoModal'
 
 function App() {
   const [demoModalOpen, setDemoModalOpen] = useState(false)
-  const [videoModalOpen, setVideoModalOpen] = useState(false)
 
   return (
     <div className="min-h-screen bg-white dark:bg-slate-900">
       <Header onRequestDemo={() => setDemoModalOpen(true)} />
       <main>
-        <Hero onWatchDemo={() => setVideoModalOpen(true)} />
+        <Hero />
         <ProblemSolution />
         <ModuleExplorer />
         <SecurityRBAC />
         <AICapabilities />
         <Awards />
         <Team />
-        <DemoCTA
-          onRequestDemo={() => setDemoModalOpen(true)}
-          onWatchDemo={() => setVideoModalOpen(true)}
-        />
+        <DemoCTA onRequestDemo={() => setDemoModalOpen(true)} />
       </main>
       <Footer />
       <DemoRequestModal open={demoModalOpen} onClose={() => setDemoModalOpen(false)} />
-      <VideoModal open={videoModalOpen} onClose={() => setVideoModalOpen(false)} />
     </div>
   )
 }
