@@ -12,7 +12,7 @@ const ThemeContext = createContext<ThemeContextValue | null>(null)
 
 function getInitialTheme(): Theme {
   try {
-    const stored = localStorage.getItem('ghc-theme')
+    const stored = localStorage.getItem('medsyn-theme')
     if (stored === 'dark' || stored === 'light') return stored
   } catch {
     // localStorage may be blocked
@@ -33,7 +33,7 @@ function applyTheme(theme: Theme) {
     root.classList.remove('dark')
   }
   try {
-    localStorage.setItem('ghc-theme', theme)
+    localStorage.setItem('medsyn-theme', theme)
   } catch {
     // ignore
   }

@@ -88,7 +88,7 @@ export default function TeamMemberModal({
         </p>
 
         <p className="mx-auto mt-4 max-w-sm text-xs leading-relaxed text-slate-400 dark:text-slate-500">
-          Part of the six-person team behind Government Health Connect.
+          Part of the six-person team behind Medsyn AI.
         </p>
 
         <a

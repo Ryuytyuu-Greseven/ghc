@@ -19,14 +19,14 @@ const TEAM_MEMBERS: TeamMember[] = [
     photo: '/team/rukmesh.png',
     role: 'Team Member',
     linkedin: 'https://www.linkedin.com/in/ryuytyuu-greseven',
-    bio: '"Public healthcare here runs on paper registers, phone calls, and people trying their best with what they\'ve got. We didn\'t build GHC because we thought we were smarter than that system — we built it because the people working inside it deserve tools that keep up with everything they\'re already doing."',
+    bio: '"Public healthcare here runs on paper registers, phone calls, and people trying their best with what they\'ve got. We didn\'t build Medsyn AI because we thought we were smarter than that system — we built it because the people working inside it deserve tools that keep up with everything they\'re already doing."',
   },
   {
     name: 'Matsa Vign Dinesh',
     photo: '/team/dinesh.png',
     role: 'Team Member',
     linkedin: 'https://www.linkedin.com/in/dinesh-mathsa-305759199',
-    bio: '"Almost every problem we looked at traced back to the same root cause: information that existed somewhere, just not where it was needed, when it was needed. A missing bed, an expired medicine, a doctor no one could locate — different symptoms, same disease. GHC is our attempt at treating the actual disease."',
+    bio: '"Almost every problem we looked at traced back to the same root cause: information that existed somewhere, just not where it was needed, when it was needed. A missing bed, an expired medicine, a doctor no one could locate — different symptoms, same disease. Medsyn AI is our attempt at treating the actual disease."',
   },
   {
     name: 'Suresh Lingala',
@@ -39,7 +39,7 @@ const TEAM_MEMBERS: TeamMember[] = [
     name: 'Raghu Nodagala',
     photo: '/team/raghu.png',
     role: 'Team Member',
-    bio: '"None of us work in healthcare. What we are is a group of people who got frustrated watching a broken, disconnected system fail the people who show up to keep it running every day. GHC was our attempt to actually fix that, not just build another tool that documents the problem."',
+    bio: '"None of us work in healthcare. What we are is a group of people who got frustrated watching a broken, disconnected system fail the people who show up to keep it running every day. Medsyn AI was our attempt to actually fix that, not just build another tool that documents the problem."',
     linkedin: 'https://www.linkedin.com/in/raghu-nodagala',
   },
   {
@@ -47,7 +47,7 @@ const TEAM_MEMBERS: TeamMember[] = [
     photo: '/team/mahendra.png',
     role: 'Team Member',
     linkedin: 'https://www.linkedin.com/in/saimahendravarmabuddharaju',
-    bio: '"A lot of software gets built for whoever is paying for it, not for whoever has to use it every day. We wanted GHC to hold up for a nurse on a night shift at a rural clinic just as much as it does for a district administrator — because a system that only works at the top doesn\'t actually work."',
+    bio: '"A lot of software gets built for whoever is paying for it, not for whoever has to use it every day. We wanted Medsyn AI to hold up for a nurse on a night shift at a rural clinic just as much as it does for a district administrator — because a system that only works at the top doesn\'t actually work."',
   },
   {
     name: 'Jayram Jami',
@@ -114,7 +114,7 @@ export default function Team() {
             Six people, one platform.
           </p>
           <p className="mt-4 text-base leading-relaxed text-slate-600 dark:text-slate-400">
-            GHC started as a hackathon idea from a team of six who watched public health
+            Medsyn AI started as a hackathon idea from a team of six who watched public health
             workers juggle paper registers, phone-call requisitions, and disconnected
             spreadsheets — and decided healthcare infrastructure deserved better tooling.
             What began as a weekend build for Google Cloud's Build with AI hackathon grew

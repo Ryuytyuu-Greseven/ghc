@@ -1,15 +1,77 @@
 import { useEffect, useState } from 'react'
-import { Menu, X, Sun, Moon } from 'lucide-react'
+import {
+  Menu,
+  X,
+  Sun,
+  Moon,
+  BedDouble,
+  PackageSearch,
+  ClipboardCheck,
+  Layers,
+  Building2,
+  ClipboardList,
+  FileClock,
+  ShieldCheck,
+  EyeOff,
+  KeyRound,
+  Workflow,
+  Stethoscope,
+  Siren,
+  Mic,
+  Trophy,
+  Landmark,
+} from 'lucide-react'
 import { useTheme } from '../context/ThemeContext'
 
 const NAV_LINKS = [
-  { href: '#problem', label: 'Why GHC' },
-  { href: '#features', label: 'Platform' },
-  { href: '#security', label: 'Security' },
-  { href: '#ai', label: 'AI Assistant' },
-  { href: '#recognition', label: 'Recognition' },
+  {
+    href: '#problem',
+    label: 'Why Medsyn AI',
+    dropdown: [
+      { icon: BedDouble, label: 'Bed shortage mismatches' },
+      { icon: PackageSearch, label: 'Medicine stockouts & waste' },
+      { icon: ClipboardCheck, label: 'Attendance fraud' },
+      { icon: Layers, label: 'Fragmented systems' },
+    ],
+  },
+  {
+    href: '#features',
+    label: 'Platform',
+    dropdown: [
+      { icon: Building2, label: 'Facility Operations' },
+      { icon: ClipboardList, label: 'Clinical & Patient Care' },
+      { icon: PackageSearch, label: 'Supply Chain & AI' },
+      { icon: FileClock, label: 'Governance & Insights' },
+    ],
+  },
+  {
+    href: '#security',
+    label: 'Security',
+    dropdown: [
+      { icon: ShieldCheck, label: 'Enforced at every layer' },
+      { icon: EyeOff, label: 'Facility-level isolation' },
+      { icon: KeyRound, label: 'JWT-scoped identity' },
+    ],
+  },
+  {
+    href: '#ai',
+    label: 'AI Assistant',
+    dropdown: [
+      { icon: Workflow, label: 'Multi-agent supervisor' },
+      { icon: Stethoscope, label: 'Clinical decision support' },
+      { icon: Siren, label: 'Predictive supply redistribution' },
+      { icon: Mic, label: 'Voice, chat & 7 languages' },
+    ],
+  },
+  {
+    href: '#recognition',
+    label: 'Recognition',
+    dropdown: [
+      { icon: Trophy, label: "Google Cloud's Build with AI — Top 2" },
+      { icon: Landmark, label: 'Central Government Recognition' },
+    ],
+  },
   { href: '#team', label: 'Team' },
-  { href: '#demo', label: 'Live Demo' },
 ]
 
 interface HeaderProps {
@@ -58,25 +120,43 @@ export default function Header({ onRequestDemo }: HeaderProps) {
     >
       <div className="mx-auto flex max-w-7xl items-center justify-between px-6 py-3 lg:px-8">
         <a href="#top" className="flex items-center gap-2">
-          <img src="/logo.png" alt="GHC" className="h-9 w-9 rounded-lg object-cover" />
+          <img src="/medsyn-logo.png" alt="Medsyn AI" className="h-9 w-9 rounded-lg object-cover" />
           <span className="text-lg font-semibold tracking-tight text-slate-900 dark:text-white">
-            Government Health Connect
+            Medsyn AI
           </span>
         </a>
 
         <nav className="hidden items-center gap-5 lg:flex xl:gap-7">
           {NAV_LINKS.map((link) => (
-            <a
-              key={link.href}
-              href={link.href}
-              className={`text-sm font-medium transition ${
-                activeHash === link.href
-                  ? 'text-primary-600 dark:text-primary-400'
-                  : 'text-slate-600 hover:text-primary-600 dark:text-slate-300 dark:hover:text-primary-400'
-              }`}
-            >
-              {link.label}
-            </a>
+            <div key={link.href} className="group relative">
+              <a
+                href={link.href}
+                className={`text-sm font-medium transition ${
+                  activeHash === link.href
+                    ? 'text-primary-600 dark:text-primary-400'
+                    : 'text-slate-600 hover:text-primary-600 dark:text-slate-300 dark:hover:text-primary-400'
+                }`}
+              >
+                {link.label}
+              </a>
+
+              {link.dropdown && (
+                <div className="invisible absolute left-1/2 top-full z-20 -translate-x-1/2 pt-3 opacity-0 transition-opacity duration-200 group-hover:visible group-hover:opacity-100">
+                  <div className="w-64 rounded-xl border border-slate-200 bg-white p-2 shadow-lg dark:border-slate-700 dark:bg-slate-800">
+                    {link.dropdown.map((item) => (
+                      <a
+                        key={item.label}
+                        href={link.href}
+                        className="flex items-center gap-2.5 rounded-lg px-3 py-2 text-sm text-slate-600 transition-colors duration-150 hover:bg-slate-50 hover:text-primary-600 dark:text-slate-300 dark:hover:bg-slate-700/60 dark:hover:text-primary-400"
+                      >
+                        <item.icon size={15} className="shrink-0 text-primary-500 dark:text-primary-400" />
+                        {item.label}
+                      </a>
+                    ))}
+                  </div>
+                </div>
+              )}
+            </div>
           ))}
         </nav>
 
