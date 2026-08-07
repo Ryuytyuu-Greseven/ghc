@@ -1,9 +1,9 @@
 import { ArrowRight, Trophy } from 'lucide-react'
 
 const STATS = [
-  { value: '8', label: 'Role-aware access levels' },
-  { value: '7', label: 'Languages supported' },
-  { value: '3', label: 'Facility tiers unified (PHC / CHC / District)' },
+  { value: '10+', label: 'Unified operational modules' },
+  { value: '7+', label: 'Regional languages (more coming soon)' },
+  { value: '100%', label: 'Hands-free voice AI accessibility' },
   { value: '24/7', label: 'Real-time bed & inventory sync' },
 ]
 

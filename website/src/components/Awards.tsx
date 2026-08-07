@@ -12,7 +12,7 @@ const AWARDS = [
     badge: 'Top 2',
     title: "Google Cloud's Build with AI: Code for Communities",
     description:
-      'Recognized as a top 2 finalist for applying Google Cloud Vertex AI to solve real public healthcare operations challenges — bed shortages, stockouts, and fragmented facility data — in collaboration with the Central Government of India.',
+      'Recognized as a top 2 finalist for applying Google Cloud AI to solve real public healthcare operations challenges — bed shortages, stockouts, and fragmented facility data — in collaboration with the Central Government of India.',
   },
   {
     icon: Landmark,

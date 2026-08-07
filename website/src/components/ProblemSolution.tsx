@@ -19,8 +19,8 @@ const ROWS = [
     solution: 'Live Bed Tracking decrements capacity in real time as admissions happen.',
   },
   {
-    problem: 'Fragmented systems: separate logins, isolated databases, manual reports.',
-    solution: 'SSO Federated Architecture propagates one secure identity across every module.',
+    problem: 'Fragmented systems: separate logins, isolated data silos, manual reports.',
+    solution: 'Unified Single Sign-On carries one secure identity across every operational module.',
   },
   {
     problem: 'District administrators have no way to oversee logs, transactions, or trends.',
