@@ -21,6 +21,9 @@ import {
   Globe,
   Trophy,
   Landmark,
+  Network,
+  ShieldCheck,
+  FileCheck2,
 } from 'lucide-react'
 import { useTheme } from '../context/ThemeContext'
 
@@ -43,6 +46,16 @@ const NAV_LINKS = [
       { icon: ClipboardList, label: 'Clinical & Patient Care' },
       { icon: PackageSearch, label: 'Supply Chain & AI' },
       { icon: FileClock, label: 'Governance & Insights' },
+    ],
+  },
+  {
+    href: '#abdm',
+    label: 'ABDM Integration',
+    dropdown: [
+      { icon: ShieldCheck, label: 'ABHA Creation & Verification' },
+      { icon: Network, label: 'HIP Gateway (Publish Records)' },
+      { icon: FileCheck2, label: 'HIU Gateway (Fetch Health History)' },
+      { icon: Layers, label: 'FHIR R4 Bundle Standards' },
     ],
   },
   {
@@ -81,6 +94,7 @@ const NAV_LINKS = [
     dropdown: [
       { icon: Trophy, label: "Google Cloud's Build with AI — Top 2" },
       { icon: Landmark, label: 'Central Government Recognition' },
+      { icon: Building2, label: 'Incubated at Ratan Tata Innovation Hub' },
     ],
   },
   { href: '#team', label: 'Team' },

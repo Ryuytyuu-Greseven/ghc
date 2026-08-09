@@ -4,6 +4,10 @@ export default {
   darkMode: 'class',
   theme: {
     extend: {
+      fontFamily: {
+        sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+        display: ['Plus Jakarta Sans', 'Inter', 'system-ui', 'sans-serif'],
+      },
       colors: {
         primary: {
           50: '#f0fdfa',
@@ -57,6 +61,14 @@ export default {
           '0%, 80%, 100%': { transform: 'translateY(0)', opacity: '0.4' },
           '40%': { transform: 'translateY(-5px)', opacity: '1' },
         },
+        'float-slow': {
+          '0%, 100%': { transform: 'translateY(0px)' },
+          '50%': { transform: 'translateY(-10px)' },
+        },
+        'spin-slow': {
+          '0%': { transform: 'rotate(0deg)' },
+          '100%': { transform: 'rotate(360deg)' },
+        },
       },
       animation: {
         'fade-up': 'fade-up 0.6s ease-out both',
@@ -67,6 +79,8 @@ export default {
         'slide-in-left': 'slide-in-left 0.45s cubic-bezier(0.22,1,0.36,1) both',
         'voice-bar': 'voice-bar 0.8s ease-in-out infinite',
         'typing-dot': 'typing-dot 1.2s ease-in-out infinite',
+        'float-slow': 'float-slow 6s ease-in-out infinite',
+        'spin-slow': 'spin-slow 25s linear infinite',
       },
     },
   },
