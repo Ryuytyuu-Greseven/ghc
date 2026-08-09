@@ -151,7 +151,9 @@ export default function AICapabilities() {
   }, [phase, typedLength, exchange.q, exchange.a])
 
   useEffect(() => {
-    threadRef.current?.scrollTo({ top: threadRef.current.scrollHeight, behavior: 'smooth' })
+    if (threadRef.current) {
+      threadRef.current.scrollTop = threadRef.current.scrollHeight
+    }
   }, [history, phase])
 
   const showThinking = phase === 'thinking'
@@ -199,67 +201,82 @@ export default function AICapabilities() {
             </dl>
 
             <Reveal delay={120} className="mt-9">
-              <p className="text-xs font-semibold uppercase tracking-wide text-slate-500 dark:text-slate-500">
-                Try asking the agent
+              <p className="text-xs font-semibold uppercase tracking-wide text-slate-500 dark:text-slate-400">
+                Try asking the agent (Click to test)
               </p>
               <div className="mt-3 flex flex-wrap gap-2">
                 {EXAMPLE_COMMANDS.map((cmd) => (
-                  <span
+                  <button
                     key={cmd}
-                    className="rounded-full border border-slate-200 bg-slate-50 px-3.5 py-1.5 text-xs text-slate-600 transition-colors duration-200 hover:border-primary-400 hover:text-slate-900 dark:border-slate-700 dark:bg-slate-800/60 dark:text-slate-300 dark:hover:border-primary-600 dark:hover:text-slate-100"
+                    type="button"
+                    onClick={() => {
+                      pushMessage('user', cmd)
+                      setPhase('thinking')
+                    }}
+                    className="cursor-pointer rounded-full border border-slate-200 bg-slate-50 px-3.5 py-1.5 text-xs font-medium text-slate-700 transition-all duration-200 hover:-translate-y-0.5 hover:border-primary-400 hover:bg-primary-50 hover:text-primary-700 dark:border-slate-700 dark:bg-slate-800/60 dark:text-slate-300 dark:hover:border-primary-500 dark:hover:bg-primary-950/40 dark:hover:text-primary-300 shadow-sm"
                   >
                     "{cmd}"
-                  </span>
+                  </button>
                 ))}
               </div>
             </Reveal>
           </Reveal>
 
-          <Reveal direction="right" delay={150} className="relative">
-            <div className="mx-auto flex max-w-md flex-col rounded-2xl border border-slate-200 bg-slate-50 p-6 shadow-xl dark:border-slate-700/60 dark:bg-slate-800/60 dark:shadow-2xl dark:backdrop-blur">
-              <div className="flex items-center gap-2.5 border-b border-slate-200 pb-4 dark:border-slate-700/60">
-                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-primary-50 text-primary-600 dark:bg-primary-500/20 dark:text-primary-400">
-                  <Bot size={20} />
-                </span>
-                <span className="shrink-0 text-base font-semibold text-slate-800 dark:text-slate-200">
-                  Medsyn AI Assistant
-                </span>
-
-                <div className="ml-1 flex gap-0.5 rounded-full bg-slate-200/70 p-0.5 dark:bg-slate-900/60">
-                  <button
-                    type="button"
-                    onClick={() => setInputMode('text')}
-                    className={`flex items-center gap-1 rounded-full px-2.5 py-1.5 text-xs font-medium transition-colors duration-200 ${
-                      inputMode === 'text'
-                        ? 'bg-white text-primary-600 shadow-sm dark:bg-slate-700 dark:text-primary-400'
-                        : 'text-slate-400 hover:text-slate-600 dark:text-slate-500 dark:hover:text-slate-300'
-                    }`}
-                  >
-                    <Keyboard size={13} />
-                    Text
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => setInputMode('voice')}
-                    className={`flex items-center gap-1 rounded-full px-2.5 py-1.5 text-xs font-medium transition-colors duration-200 ${
-                      inputMode === 'voice'
-                        ? 'bg-white text-primary-600 shadow-sm dark:bg-slate-700 dark:text-primary-400'
-                        : 'text-slate-400 hover:text-slate-600 dark:text-slate-500 dark:hover:text-slate-300'
-                    }`}
-                  >
-                    <Mic size={13} />
-                    Voice
-                  </button>
+          <Reveal direction="right" delay={150} className="relative w-full">
+            <div className="mx-auto flex h-[500px] sm:h-[520px] w-full max-w-md flex-col justify-between overflow-hidden rounded-2xl border border-slate-200 bg-slate-50 p-4 sm:p-5 shadow-xl dark:border-slate-700/60 dark:bg-slate-800/60 dark:shadow-2xl dark:backdrop-blur shrink-0">
+              {/* Header */}
+              <div className="flex shrink-0 items-center justify-between border-b border-slate-200 pb-3 dark:border-slate-700/60 gap-2 min-w-0">
+                <div className="flex items-center gap-2 min-w-0">
+                  <span className="flex h-8 w-8 sm:h-9 sm:w-9 shrink-0 items-center justify-center rounded-full bg-primary-50 text-primary-600 dark:bg-primary-500/20 dark:text-primary-400">
+                    <Bot size={17} />
+                  </span>
+                  <span className="truncate text-xs sm:text-sm font-bold text-slate-800 dark:text-slate-200">
+                    Medsyn AI Assistant
+                  </span>
                 </div>
 
-                <span className="ml-auto flex shrink-0 items-center gap-1 text-xs text-emerald-600 dark:text-emerald-400">
-                  <span className="h-1.5 w-1.5 animate-bot-ping rounded-full bg-emerald-500 dark:bg-emerald-400" />
-                  Live
-                </span>
+                <div className="flex shrink-0 items-center gap-1.5 sm:gap-2">
+                  <div className="flex gap-0.5 rounded-full bg-slate-200/70 p-0.5 dark:bg-slate-900/60">
+                    <button
+                      type="button"
+                      onClick={() => setInputMode('text')}
+                      className={`flex items-center gap-1 rounded-full px-2 py-1 text-[11px] font-medium transition-colors duration-200 ${
+                        inputMode === 'text'
+                          ? 'bg-white text-primary-600 shadow-sm dark:bg-slate-700 dark:text-primary-400'
+                          : 'text-slate-400 hover:text-slate-600 dark:text-slate-500 dark:hover:text-slate-300'
+                      }`}
+                    >
+                      <Keyboard size={12} />
+                      Text
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => setInputMode('voice')}
+                      className={`flex items-center gap-1 rounded-full px-2 py-1 text-[11px] font-medium transition-colors duration-200 ${
+                        inputMode === 'voice'
+                          ? 'bg-white text-primary-600 shadow-sm dark:bg-slate-700 dark:text-primary-400'
+                          : 'text-slate-400 hover:text-slate-600 dark:text-slate-500 dark:hover:text-slate-300'
+                      }`}
+                    >
+                      <Mic size={12} />
+                      Voice
+                    </button>
+                  </div>
+
+                  <span className="flex shrink-0 items-center gap-1 text-[11px] font-semibold text-emerald-600 dark:text-emerald-400">
+                    <span className="h-1.5 w-1.5 animate-bot-ping rounded-full bg-emerald-500 dark:bg-emerald-400" />
+                    Live
+                  </span>
+                </div>
               </div>
 
-              <div ref={threadRef} className="flex h-80 flex-col space-y-3 overflow-y-auto pt-4">
-                <div className="max-w-[85%] rounded-2xl rounded-tl-sm bg-slate-200/70 px-4 py-2.5 text-sm text-slate-800 dark:bg-slate-700/70 dark:text-slate-100">
+              {/* Chat Thread Container with Fixed Height */}
+              <div
+                ref={threadRef}
+                className="flex-1 space-y-3 overflow-y-auto py-3 pr-1 text-left min-w-0"
+                style={{ overscrollBehavior: 'contain' }}
+              >
+                <div className="max-w-[85%] rounded-2xl rounded-tl-sm bg-slate-200/70 px-3.5 py-2.5 text-xs sm:text-sm text-slate-800 dark:bg-slate-700/70 dark:text-slate-100">
                   👋 Hi, I'm the Medsyn AI Assistant. Ask me about beds, inventory, staff, or
                   patients — by text or voice.
                 </div>
@@ -268,14 +285,14 @@ export default function AICapabilities() {
                   msg.role === 'user' ? (
                     <div
                       key={msg.id}
-                      className="ml-auto max-w-[80%] animate-fade-up rounded-2xl rounded-tr-sm bg-primary-600 px-4 py-2.5 text-sm text-white [animation-duration:0.3s]"
+                      className="ml-auto max-w-[80%] rounded-2xl rounded-tr-sm bg-primary-600 px-3.5 py-2.5 text-xs sm:text-sm text-white"
                     >
                       {msg.text}
                     </div>
                   ) : (
                     <div
                       key={msg.id}
-                      className="max-w-[85%] animate-fade-up rounded-2xl rounded-tl-sm bg-slate-200/70 px-4 py-2.5 text-sm text-slate-800 [animation-duration:0.4s] dark:bg-slate-700/70 dark:text-slate-100"
+                      className="max-w-[85%] rounded-2xl rounded-tl-sm bg-slate-200/70 px-3.5 py-2.5 text-xs sm:text-sm text-slate-800 dark:bg-slate-700/70 dark:text-slate-100"
                     >
                       {msg.text}
                     </div>
@@ -283,7 +300,7 @@ export default function AICapabilities() {
                 )}
 
                 {showThinking && (
-                  <div className="flex w-fit animate-fade-up items-center gap-1 rounded-2xl rounded-tl-sm bg-slate-200/70 px-4 py-3 [animation-duration:0.3s] dark:bg-slate-700/70">
+                  <div className="flex w-fit items-center gap-1 rounded-2xl rounded-tl-sm bg-slate-200/70 px-4 py-2.5 dark:bg-slate-700/70">
                     <span className="h-1.5 w-1.5 animate-typing-dot rounded-full bg-slate-500 dark:bg-slate-300 [animation-delay:0ms]" />
                     <span className="h-1.5 w-1.5 animate-typing-dot rounded-full bg-slate-500 dark:bg-slate-300 [animation-delay:150ms]" />
                     <span className="h-1.5 w-1.5 animate-typing-dot rounded-full bg-slate-500 dark:bg-slate-300 [animation-delay:300ms]" />
@@ -291,44 +308,40 @@ export default function AICapabilities() {
                 )}
               </div>
 
-              <div className="mt-4 border-t border-slate-200 pt-4 dark:border-slate-700/60">
+              {/* Fixed Height Input Bar */}
+              <div className="shrink-0 border-t border-slate-200 pt-3 dark:border-slate-700/60 w-full min-w-0">
                 {inputMode === 'text' ? (
-                  <div className="flex items-center gap-2 rounded-full border border-slate-200 bg-white px-4 py-3 dark:border-slate-700 dark:bg-slate-900/60">
-                    <span className="flex-1 truncate text-sm text-slate-600 dark:text-slate-300">
-                      {phase === 'typing' && typedLength > 0 ? (
-                        typedQuery
-                      ) : (
-                        <span className="text-slate-400 dark:text-slate-500">
-                          Ask about beds, stock, staff…
-                        </span>
-                      )}
-                      {phase === 'typing' && (
-                        <span className="ml-0.5 inline-block h-4 w-[2px] animate-pulse bg-primary-500 align-middle" />
-                      )}
-                    </span>
+                  <div className="flex h-11 w-full min-w-0 items-center justify-between gap-2 rounded-full border border-slate-200 bg-white px-3.5 dark:border-slate-700 dark:bg-slate-900/60 overflow-hidden">
+                    <input
+                      type="text"
+                      readOnly
+                      value={phase === 'typing' && typedLength > 0 ? typedQuery : ''}
+                      placeholder="Ask about beds, stock, staff…"
+                      className="w-full min-w-0 flex-1 bg-transparent border-0 outline-none text-xs sm:text-sm text-slate-700 dark:text-slate-200 placeholder:text-slate-400 focus:outline-none focus:ring-0 pointer-events-none"
+                    />
                     <button
                       type="button"
                       aria-label="Send message"
-                      className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-white transition ${
+                      className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-full text-white transition ${
                         phase === 'sending' ? 'scale-90 bg-primary-700' : 'bg-primary-600 hover:bg-primary-700'
                       }`}
                     >
-                      <Send size={14} />
+                      <Send size={13} />
                     </button>
                   </div>
                 ) : (
-                  <div className="flex items-center gap-3 rounded-full border border-slate-200 bg-white px-4 py-3 dark:border-slate-700 dark:bg-slate-900/60">
+                  <div className="flex h-11 w-full min-w-0 items-center gap-3 rounded-full border border-slate-200 bg-white px-3.5 dark:border-slate-700 dark:bg-slate-900/60 overflow-hidden">
                     <button
                       type="button"
                       aria-label="Start voice input"
-                      className="flex h-9 w-9 shrink-0 animate-pulse items-center justify-center rounded-full bg-primary-600 text-white"
+                      className="flex h-7 w-7 shrink-0 animate-pulse items-center justify-center rounded-full bg-primary-600 text-white"
                     >
-                      <Mic size={15} />
+                      <Mic size={14} />
                     </button>
                     <span className="shrink-0 text-xs text-slate-400 dark:text-slate-500">
                       Listening…
                     </span>
-                    <div className="flex h-6 flex-1 items-end justify-end gap-[3px]">
+                    <div className="flex h-5 flex-1 items-end justify-end gap-[3px] min-w-0">
                       {VOICE_BARS.map((bar) => (
                         <span
                           key={bar}

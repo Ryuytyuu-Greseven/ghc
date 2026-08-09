@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { Trophy, Landmark, Sparkles } from 'lucide-react'
+import { Trophy, Landmark, Sparkles, Building2, ArrowUpRight } from 'lucide-react'
 import Reveal from './Reveal'
 import AwardModal from './AwardModal'
 
@@ -9,17 +9,51 @@ const HACK2SKILL_URL =
 const AWARDS = [
   {
     icon: Trophy,
-    badge: 'Top 2',
+    badge: 'Top 2 Winner',
     title: "Google Cloud's Build with AI: Code for Communities",
     description:
       'Recognized as a top 2 finalist for applying Google Cloud AI to solve real public healthcare operations challenges — bed shortages, stockouts, and fragmented facility data — in collaboration with the Central Government of India.',
+    iconGradient: 'from-primary-500 to-teal-600',
+    badgeColor: 'bg-primary-50 text-primary-700 dark:bg-primary-950/80 dark:text-primary-300 border border-primary-200 dark:border-primary-800/80',
+    borderColor: 'border-slate-200 hover:border-primary-300 dark:border-slate-800 dark:hover:border-primary-700',
+    bgGradient: 'from-white via-slate-50/50 to-white dark:from-slate-900 dark:to-slate-900',
+    glowColor: 'bg-primary-500/10 dark:bg-primary-400/10',
+    accentLine: 'from-primary-500 to-teal-400',
+    actionText: 'View Winner Certificate',
+    link: HACK2SKILL_URL,
+    linkText: 'View Event Page',
   },
   {
     icon: Landmark,
-    badge: 'Top 2',
+    badge: 'Government Recognition',
     title: 'Central Government Recognition',
     description:
       "Medsyn AI's approach to unifying public healthcare administration was recognized in the top 2 by the Central Government of India — through a hackathon conducted in collaboration with Google Cloud — for its potential impact on citizen health services.",
+    iconGradient: 'from-teal-500 to-emerald-600',
+    badgeColor: 'bg-teal-50 text-teal-700 dark:bg-teal-950/80 dark:text-teal-300 border border-teal-200 dark:border-teal-800/80',
+    borderColor: 'border-slate-200 hover:border-teal-300 dark:border-slate-800 dark:hover:border-teal-700',
+    bgGradient: 'from-white via-slate-50/50 to-white dark:from-slate-900 dark:to-slate-900',
+    glowColor: 'bg-teal-500/10 dark:bg-teal-400/10',
+    accentLine: 'from-teal-500 to-emerald-400',
+    actionText: 'View Recognition Details',
+    link: HACK2SKILL_URL,
+    linkText: 'View Event Page',
+  },
+  {
+    icon: Building2,
+    badge: 'Incubated Facility',
+    title: 'Ratan Tata Innovation Hub',
+    description:
+      'Proudly incubated at the Ratan Tata Innovation Hub, advancing technology-driven healthcare solutions to modernize and synchronize public health administration across Primary Health Centres and District Hospitals.',
+    iconGradient: 'from-primary-600 to-cyan-600',
+    badgeColor: 'bg-cyan-50 text-cyan-700 dark:bg-cyan-950/80 dark:text-cyan-300 border border-cyan-200 dark:border-cyan-800/80',
+    borderColor: 'border-slate-200 hover:border-cyan-300 dark:border-slate-800 dark:hover:border-cyan-700',
+    bgGradient: 'from-white via-slate-50/50 to-white dark:from-slate-900 dark:to-slate-900',
+    glowColor: 'bg-cyan-500/10 dark:bg-cyan-400/10',
+    accentLine: 'from-primary-600 to-cyan-400',
+    actionText: 'Inspect Hub Incubation',
+    link: 'https://rtih.co.in',
+    linkText: 'Visit Ratan Tata Innovation Hub',
   },
 ]
 
@@ -30,38 +64,33 @@ export default function Awards() {
   return (
     <section
       id="recognition"
-      className="relative overflow-hidden bg-slate-50 py-24 dark:bg-slate-950"
+      className="relative overflow-hidden bg-slate-50 py-24 dark:bg-slate-950 text-slate-900 dark:text-white"
     >
+      {/* Glow Backdrop Orbs */}
       <div
         className="pointer-events-none absolute inset-0"
         style={{
           background:
-            'radial-gradient(45% 55% at 50% 0%, rgba(245,158,11,0.12) 0%, rgba(245,158,11,0) 70%)',
+            'radial-gradient(50% 60% at 50% 0%, rgba(20,184,166,0.1) 0%, rgba(20,184,166,0) 75%)',
         }}
       />
 
       <div className="relative mx-auto max-w-7xl px-6 lg:px-8">
         <Reveal className="mx-auto max-w-2xl text-center">
-          <span className="inline-flex items-center gap-1.5 rounded-full border border-amber-200 bg-amber-50 px-3.5 py-1.5 text-xs font-semibold uppercase tracking-wide text-amber-700 dark:border-amber-800 dark:bg-amber-900/30 dark:text-amber-300">
-            <Sparkles size={12} />
-            Recognition
+          <span className="inline-flex items-center gap-1.5 rounded-full border border-primary-200 bg-primary-50 px-4 py-1.5 text-xs font-semibold uppercase tracking-wider text-primary-700 dark:border-primary-800/80 dark:bg-primary-900/40 dark:text-primary-300">
+            <Sparkles size={13} className="text-primary-500 dark:text-primary-400 animate-pulse" />
+            Recognition &amp; Incubation
           </span>
-          <p className="mt-4 text-3xl font-bold tracking-tight text-slate-900 dark:text-white sm:text-4xl">
-            Validated outside our own team, twice over.
-          </p>
-          <p className="mt-4 text-base text-slate-600 dark:text-slate-400">
+          <h2 className="mt-4 text-3xl font-extrabold tracking-tight sm:text-4xl">
+            Backed by <span className="bg-gradient-to-r from-primary-600 to-teal-500 bg-clip-text text-transparent dark:from-primary-400 dark:to-teal-300">Leading Innovation Ecosystems</span>
+          </h2>
+          <p className="mt-4 text-base leading-relaxed text-slate-600 dark:text-slate-300">
             Medsyn AI's approach to public healthcare hasn't just been our own claim — it's been
-            independently recognized.
+            independently validated and supported by premier institutions.
           </p>
         </Reveal>
 
-        <div className="relative mx-auto mt-16 grid max-w-4xl gap-8 sm:grid-cols-2">
-          <div className="pointer-events-none absolute left-1/2 top-1/2 z-10 hidden -translate-x-1/2 -translate-y-1/2 sm:flex">
-            <div className="flex h-11 w-11 items-center justify-center rounded-full border border-amber-200 bg-white text-amber-500 shadow-md dark:border-amber-800 dark:bg-slate-900 dark:text-amber-400">
-              <Sparkles size={18} />
-            </div>
-          </div>
-
+        <div className="relative mx-auto mt-16 grid max-w-6xl gap-8 sm:grid-cols-2 lg:grid-cols-3">
           {AWARDS.map((award, i) => (
             <Reveal key={award.title} delay={i * 120}>
               <div
@@ -74,33 +103,43 @@ export default function Awards() {
                     setSelectedIndex(i)
                   }
                 }}
-                className="group relative h-full cursor-pointer overflow-hidden rounded-3xl border border-amber-200/70 bg-gradient-to-b from-amber-50/80 to-white p-8 shadow-sm transition-all duration-300 hover:-translate-y-1.5 hover:border-amber-300 hover:shadow-xl hover:shadow-amber-500/10 dark:border-amber-900/40 dark:from-amber-950/20 dark:to-slate-900 dark:hover:border-amber-700"
+                className={`group relative flex h-full flex-col justify-between overflow-hidden rounded-3xl border ${award.borderColor} bg-gradient-to-b ${award.bgGradient} p-8 shadow-sm backdrop-blur-xl transition-all duration-300 hover:-translate-y-1.5 hover:shadow-xl hover:shadow-primary-500/10 dark:bg-slate-900`}
               >
+                {/* Background Icon Watermark */}
                 <award.icon
                   aria-hidden="true"
-                  className="pointer-events-none absolute -right-5 -top-5 h-32 w-32 text-amber-900/[0.05] transition-transform duration-500 group-hover:scale-110 group-hover:rotate-6 dark:text-amber-300/[0.06]"
+                  className="pointer-events-none absolute -right-6 -top-6 h-36 w-36 text-slate-900/[0.03] transition-transform duration-500 group-hover:scale-110 group-hover:rotate-6 dark:text-white/[0.04]"
                 />
                 <div
                   aria-hidden="true"
-                  className="pointer-events-none absolute -right-8 -top-8 h-28 w-28 rounded-full bg-amber-400/10 blur-2xl transition-opacity duration-300 group-hover:opacity-80 dark:bg-amber-500/10"
+                  className={`pointer-events-none absolute -right-8 -top-8 h-32 w-32 rounded-full ${award.glowColor} blur-2xl transition-opacity duration-300 group-hover:opacity-100`}
                 />
 
-                <div className="relative flex items-start justify-between">
-                  <div className="flex h-16 w-16 items-center justify-center rounded-2xl bg-gradient-to-br from-amber-400 to-orange-500 text-white shadow-lg shadow-amber-500/30 ring-4 ring-white/70 dark:ring-slate-900/70">
-                    <award.icon size={28} strokeWidth={2} />
+                <div>
+                  <div className="relative flex items-start justify-between">
+                    <div className={`flex h-14 w-14 items-center justify-center rounded-2xl bg-gradient-to-br ${award.iconGradient} text-white shadow-md transition-transform duration-300 group-hover:scale-105`}>
+                      <award.icon size={26} strokeWidth={2} />
+                    </div>
+                    <span className={`rounded-full ${award.badgeColor} px-3.5 py-1.5 text-xs font-bold uppercase tracking-wider shadow-xs`}>
+                      {award.badge}
+                    </span>
                   </div>
-                  <span className="rounded-full bg-amber-500 px-3.5 py-1.5 text-xs font-bold uppercase tracking-wide text-white shadow-sm">
-                    {award.badge}
-                  </span>
+
+                  <h3 className="relative mt-6 text-xl font-bold leading-snug text-slate-900 dark:text-white group-hover:text-primary-600 dark:group-hover:text-primary-400 transition-colors">
+                    {award.title}
+                  </h3>
+
+                  <div className={`relative mt-3 h-0.5 w-12 bg-gradient-to-r ${award.accentLine} rounded-full`} />
+
+                  <p className="relative mt-4 text-sm leading-relaxed text-slate-600 dark:text-slate-300">
+                    {award.description}
+                  </p>
                 </div>
 
-                <h3 className="relative mt-6 text-xl font-bold leading-snug text-slate-900 dark:text-white">
-                  {award.title}
-                </h3>
-                <div className="relative mt-3 h-px w-12 bg-gradient-to-r from-amber-400 to-transparent" />
-                <p className="relative mt-4 text-sm leading-relaxed text-slate-600 dark:text-slate-400">
-                  {award.description}
-                </p>
+                <div className="relative mt-8 flex items-center gap-1 text-xs font-bold text-primary-600 dark:text-primary-400 group-hover:translate-x-1 transition-transform">
+                  <span>{award.actionText}</span>
+                  <ArrowUpRight size={14} />
+                </div>
               </div>
             </Reveal>
           ))}
@@ -115,3 +154,4 @@ export default function Awards() {
     </section>
   )
 }
+

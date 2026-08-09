@@ -6,12 +6,14 @@ interface AwardModalAward {
   badge: string
   title: string
   description: string
+  link?: string
+  linkText?: string
 }
 
 interface AwardModalProps {
   award: AwardModalAward | null
   onClose: () => void
-  link: string
+  link?: string
 }
 
 export default function AwardModal({ award, onClose, link }: AwardModalProps) {
@@ -29,6 +31,9 @@ export default function AwardModal({ award, onClose, link }: AwardModalProps) {
   }, [award, onClose])
 
   if (!award) return null
+
+  const targetLink = award.link || link || '#'
+  const targetText = award.linkText || 'View Official Page'
 
   return (
     <div className="fixed inset-0 z-[100] flex items-center justify-center p-4">
@@ -49,11 +54,11 @@ export default function AwardModal({ award, onClose, link }: AwardModalProps) {
           <X size={20} />
         </button>
 
-        <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-2xl bg-gradient-to-br from-amber-400 to-orange-500 text-white shadow-lg shadow-amber-500/30 ring-4 ring-white/70 dark:ring-slate-900/70">
+        <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-2xl bg-gradient-to-br from-primary-500 to-teal-600 text-white shadow-lg shadow-primary-500/25 ring-4 ring-white/70 dark:ring-slate-900/70">
           <award.icon size={28} strokeWidth={2} />
         </div>
 
-        <span className="mt-4 inline-block rounded-full bg-amber-500 px-3.5 py-1.5 text-xs font-bold uppercase tracking-wide text-white shadow-sm">
+        <span className="mt-4 inline-block rounded-full bg-primary-600 px-3.5 py-1.5 text-xs font-bold uppercase tracking-wide text-white shadow-sm">
           {award.badge}
         </span>
 
@@ -68,12 +73,12 @@ export default function AwardModal({ award, onClose, link }: AwardModalProps) {
         </p>
 
         <a
-          href={link}
+          href={targetLink}
           target="_blank"
           rel="noreferrer"
-          className="mt-6 inline-flex items-center gap-2 rounded-full bg-primary-600 px-6 py-2.5 text-sm font-semibold text-white transition hover:bg-primary-700"
+          className="mt-6 inline-flex items-center gap-2 rounded-full bg-primary-600 px-6 py-2.5 text-sm font-semibold text-white transition hover:bg-primary-700 shadow-md"
         >
-          View Event Page
+          {targetText}
           <ExternalLink size={14} />
         </a>
       </div>
